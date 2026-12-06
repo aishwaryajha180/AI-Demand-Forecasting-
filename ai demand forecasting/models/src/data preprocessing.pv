@@ -1,0 +1,24 @@
+import pandas as pd
+
+
+def load_data():
+    data = pd.read_csv("data/sales_data.csv")
+    return data
+
+
+def preprocess_data(data):
+    data["Date"] = pd.to_datetime(data["Date"])
+
+    data["Day"] = data["Date"].dt.day
+    data["Month"] = data["Date"].dt.month
+    data["Year"] = data["Date"].dt.year
+
+    return data
+
+
+if __name__ == "__main__":
+    data = load_data()
+    data = preprocess_data(data)
+
+    print("Data loaded successfully!")
+    print(data)
